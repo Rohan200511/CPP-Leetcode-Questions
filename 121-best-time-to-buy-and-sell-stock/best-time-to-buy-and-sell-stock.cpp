@@ -2,13 +2,14 @@ class Solution {
 public:
     int maxProfit(vector<int>& prices) {
         int n = prices.size();
-        int buyP = INT_MAX;
-        int profit = INT_MIN;
+        int buyP = prices[0];
+        int maxP = INT_MIN;
 
-        for(int i = 0 ; i < n ; i++){
-            profit = max(profit , prices[i] - buyP);
+        for(int i = 1 ; i < n ; i++){
             buyP = min(buyP , prices[i]);
+            maxP = max(maxP , prices[i] - buyP);
         }
-        return profit < 0 ? 0 : profit;
+
+        return maxP == INT_MIN ? 0 : maxP;
     }
 };
