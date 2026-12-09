@@ -12,24 +12,26 @@
 class Solution {
 public:
 
-    int maxSum;
+    int ans = INT_MIN;
 
     int solve(TreeNode* root){
-        if(root == NULL) return 0;
-        int l = solve(root->left);
-        int r = solve(root->right);
+        if(!root) return 0;
 
-        int Below_ans = l + r + root->val;
-        int only_One = max(l , r) + root->val;
-        int root_Only = root->val;
+        int left = solve(root->left);
+        int right = solve(root->right);
 
-        maxSum = max({maxSum , Below_ans , only_One , root_Only});
-        return max(only_One , root_Only);
+        int below = left + right + root->val;
+        int only_root = root->val;
+        int only_one = max(left , right) + root->val;
+
+        ans = max({ans , below , only_root , only_one});
+
+        return max({only_root , only_one});
     }
 
     int maxPathSum(TreeNode* root) {
-        maxSum = INT_MIN;
+        if(!root) return 0;
         solve(root);
-        return maxSum;
+        return ans;
     }
 };
