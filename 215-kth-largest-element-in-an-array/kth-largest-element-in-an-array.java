@@ -2,14 +2,15 @@ class Solution {
     public int findKthLargest(int[] nums, int k) {
         int n = nums.length;
 
-        Arrays.sort(nums);
-        
-        for (int i = 0; i < nums.length / 2; i++) {
-            int temp = nums[i];
-            nums[i] = nums[nums.length - 1 - i];
-            nums[nums.length - 1 - i] = temp;
+        PriorityQueue<Integer>pq = new PriorityQueue<>();
+
+        for(int num : nums){
+
+            pq.offer(num);
+
+            if(pq.size() > k) pq.poll();
         }
 
-        return nums[k - 1];
+        return pq.peek();
     }
 }
