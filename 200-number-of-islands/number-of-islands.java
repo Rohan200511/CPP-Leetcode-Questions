@@ -1,13 +1,13 @@
 class Solution {
 
-    public void dfs(char[][] grid , int i , int j , boolean[][] vis , int n , int m){
-        if(i >= n || i < 0 || j >= m || j < 0 || vis[i][j] || grid[i][j] == '0') return;
-        vis[i][j] = true;
+    public void dfs(char[][] grid , int i , int j , int n , int m){
+        if(i >= n || i < 0 || j >= m || j < 0 || grid[i][j] == '0') return;
+        grid[i][j] = '0';
 
-        dfs(grid , i + 1 , j , vis , n , m);
-        dfs(grid , i , j + 1 , vis , n , m);
-        dfs(grid , i - 1 , j , vis , n , m);
-        dfs(grid , i , j - 1 , vis , n , m);
+        dfs(grid , i + 1 , j  , n , m);
+        dfs(grid , i , j + 1  , n , m);
+        dfs(grid , i - 1 , j , n , m);
+        dfs(grid , i , j - 1  , n , m);
 
     }
 
@@ -15,14 +15,12 @@ class Solution {
         int n = grid.length;
         int m = grid[0].length;
 
-        boolean[][] vis = new boolean[n][m];
-
         int ans = 0;
 
         for(int i = 0 ; i < n ; i++){
             for(int j = 0 ; j < m ; j++){
-                if(vis[i][j] == false && grid[i][j] == '1'){
-                    dfs(grid , i , j , vis , n , m);
+                if(grid[i][j] == '1'){
+                    dfs(grid , i , j , n , m);
                     ans++;
                 }
             }
