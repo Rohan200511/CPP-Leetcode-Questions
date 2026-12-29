@@ -1,5 +1,7 @@
 class Solution {
 
+    String[][] dp;
+
     public boolean isPalindrome(String s , int i , int j){
         while(i <= j){
             if(s.charAt(i) != s.charAt(j)) return false;
@@ -9,26 +11,24 @@ class Solution {
         return true;
     }
 
-    public String longestPalindrome(String s) {
-        int n = s.length();
+    public String solve(String s , int i , int j){
+        if(i > j) return "";
 
-        int start = -1;
-        int maxLen = 0;
+        if(dp[i][j] != null) return dp[i][j];
 
-        for(int i = 0 ; i < n ; i++){
-            for(int j = i ; j < n ; j++){
-                int len = j - i + 1;
-
-                if(isPalindrome(s, i ,j)){
-                    if(len > maxLen){
-                        start = i;
-                        maxLen = len;
-                    }
-                }
-            }
+        if(isPalindrome(s , i , j)){
+            return dp[i][j] = s.substring(i , j + 1);
         }
 
-        return s.substring(start , start + maxLen);
+        String left = solve(s , i + 1 , j);
+        String right = solve(s , i , j - 1);
 
+        return dp[i][j] = (left.length() > right.length()) ? left : right;
+    }
+
+    public String longestPalindrome(String s) {
+        int n = s.length();
+        dp = new String[n][n];
+        return solve(s , 0 , n - 1);
     }
 }
