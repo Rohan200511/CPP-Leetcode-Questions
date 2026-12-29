@@ -1,34 +1,40 @@
 class Solution {
-
-    String[][] dp;
-
-    public boolean isPalindrome(String s , int i , int j){
-        while(i <= j){
-            if(s.charAt(i) != s.charAt(j)) return false;
-            i++;
-            j--;
-        }
-        return true;
-    }
-
-    public String solve(String s , int i , int j){
-        if(i > j) return "";
-
-        if(dp[i][j] != null) return dp[i][j];
-
-        if(isPalindrome(s , i , j)){
-            return dp[i][j] = s.substring(i , j + 1);
-        }
-
-        String left = solve(s , i + 1 , j);
-        String right = solve(s , i , j - 1);
-
-        return dp[i][j] = (left.length() > right.length()) ? left : right;
-    }
-
     public String longestPalindrome(String s) {
         int n = s.length();
-        dp = new String[n][n];
-        return solve(s , 0 , n - 1);
+
+        boolean[][] dp = new boolean[n + 1][n + 1];
+
+        for(int i = 0 ; i < n ; i++){
+            dp[i][i] = true;
+        }
+
+        int start = 0;
+        int maxLen = 1;
+
+        for(int len = 2 ; len <= n ; len++){
+            for(int i = 0 ; i + len - 1 < n ; i++){
+                int j = i + len - 1;
+
+                if(len == 2 && s.charAt(i) == s.charAt(j)){
+                    dp[i][j] = true;
+                    if(len > maxLen){
+                        start = i;
+                        maxLen = len;
+                    }
+                }
+
+                else if(len >= 3 && s.charAt(i) == s.charAt(j) && dp[i + 1][j - 1]){
+                    dp[i][j] = true;
+
+                    if(len > maxLen){
+                        start = i;
+                        maxLen = len;
+                    }
+                }
+            }
+        }
+
+        return s.substring(start , start + maxLen);
+
     }
 }
