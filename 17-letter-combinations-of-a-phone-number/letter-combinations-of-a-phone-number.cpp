@@ -1,28 +1,31 @@
 class Solution {
 public:
 
-    void recurse(string digits , int n , vector<string>& ans , string& curr , string mp[] , int idx){
-        if(idx == n){
+    void solve(string& digits , int i , int n , vector<string>& mp , vector<string>& ans , string curr){
+
+        if(i == n){
             ans.push_back(curr);
             return;
         }
 
-        string letters = mp[digits[idx] - '0'];
+        int ch = digits[i] - '0';
 
-        for(char c : letters){
+        for(char c : mp[ch]){
             curr += c;
-            recurse(digits,n,ans,curr,mp,idx+1);
+            solve(digits , i + 1 , n , mp , ans , curr);
             curr.pop_back();
         }
+
     }
 
     vector<string> letterCombinations(string digits) {
-        if(digits.length() == 0) return {};
         int n = digits.length();
         vector<string>ans;
-        string mp[10] = {" " , " " , "abc" , "def" , "ghi" , "jkl" , "mno" , "pqrs" , "tuv" , "wxyz"};
-        string curr;
-        recurse(digits , n , ans , curr , mp , 0);
+
+        vector<string>mp = {"" , "" , "abc" , "def" , "ghi" , "jkl" , "mno" , "pqrs" , "tuv" , "wxyz"};
+
+        solve(digits , 0 , n , mp , ans , "");
+
         return ans;
     }
 };
